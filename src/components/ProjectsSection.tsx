@@ -78,7 +78,7 @@ const others: Project[] = [
   },
   {
     title: "VeriFy",
-    url: "https://github.com/Divijv8/Fake-News-Detection",
+    url: "https://github.com/Divijv8/VeriFy_1.10",
     liveUrl: "https://verify-fake-news.streamlit.app/",
     category: "AI & ML",
     description:
@@ -87,7 +87,7 @@ const others: Project[] = [
   },
   {
     title: "Music Genre Classifier",
-    url: "https://github.com/Divijv8/Music-Genre-Classifier",
+    url: "https://github.com/Divijv8/MusicGenreClassifier",
     category: "AI & ML",
     description:
       "Deep neural network classifying music genres from audio at 90–94% validation accuracy on GTZAN, using 40 MFCCs per frame extracted with Librosa.",
