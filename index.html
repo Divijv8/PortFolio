@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the saved theme before first paint so dark mode doesn't flash white
+      try {
+        document.documentElement.classList.add(localStorage.getItem("theme") === "dark" ? "dark" : "light");
+      } catch (e) {}
+    </script>
     <title>Divij Verma — Software Developer & ML Engineer</title>
     <meta name="description" content="Final-year CSE student at JIIT Noida. DRDO intern. Building production ML systems, decentralized apps, and AI tools. LeetCode Knight (1868). IC3 2026 researcher." />
     <meta name="author" content="Divij Verma" />

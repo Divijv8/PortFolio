@@ -468,3 +468,118 @@
     background-clip: text;
   }
 }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  --rim: #ffc83a;
+  --rim-hot: #fff3c4;
+  --rim-glow: #ffae00;
+  --tint: rgb(255 186 50 / 0.5);
+  --bloom: rgb(255 176 30 / 0.35);
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #d9d8d4, #ebeae7);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.13), inset 0 -1px 0 rgb(255 255 255 / 0.85);
+  -webkit-tap-highlight-color: transparent;
+}
+.dark .theme-toggle {
+  --rim: #b5a8ff;
+  --rim-hot: #fff;
+  --rim-glow: hsl(250 90% 65%);
+  --tint: hsl(250 90% 70% / 0.5);
+  --bloom: hsl(250 90% 65% / 0.45);
+  background: linear-gradient(180deg, #040406, #0f0f14);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.85), inset 0 -1px 0 rgb(255 255 255 / 0.06);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  isolation: isolate;
+}
+.theme-toggle-body,
+.theme-toggle-icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.theme-toggle-body {
+  background:
+    radial-gradient(85% 75% at var(--light-x) var(--light-y), var(--tint), transparent 72%),
+    linear-gradient(180deg, #fff, #ecebe6);
+  box-shadow: inset 0 1px 0 #fff, 0 4px 9px rgb(0 0 0 / 0.16);
+}
+.dark .theme-toggle-body {
+  background:
+    radial-gradient(85% 75% at var(--light-x) var(--light-y), var(--tint), transparent 72%),
+    linear-gradient(180deg, #55555f, #313138);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 4px 9px rgb(0 0 0 / 0.6);
+}
+.theme-toggle-bloom {
+  position: absolute;
+  inset: -60%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side at var(--light-x) var(--light-y), var(--bloom), transparent);
+  filter: blur(5px);
+}
+.theme-toggle-rim {
+  position: absolute;
+  inset: -2px;
+  padding: 1px;
+  border-radius: 10px;
+  pointer-events: none;
+  background: conic-gradient(from calc(var(--rim-angle) - 78deg),
+    transparent, var(--rim) 34deg, var(--rim-hot) 78deg, var(--rim) 122deg, transparent 156deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.theme-toggle-rim-glow {
+  padding: 2.5px;
+  background: conic-gradient(from calc(var(--rim-angle) - 80deg),
+    transparent, var(--rim-glow) 40deg, var(--rim-glow) 120deg, transparent 160deg);
+  filter: blur(2.5px);
+}
+
+/* ---------- Theme burn (see lib/burnTransition.ts) ---------- */
+.burn-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  view-transition-name: burn-layer;
+}
+.burn-layer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* the toggle gets its own layer so it stays visible above the fire */
+.theme-burning .theme-toggle {
+  view-transition-name: theme-toggle;
+}
+.theme-burning::view-transition-group(*),
+.theme-burning::view-transition-old(*),
+.theme-burning::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-burning::view-transition-group(burn-layer) { z-index: 1; }
+.theme-burning::view-transition-group(theme-toggle) { z-index: 2; }
+.theme-burning::view-transition-old(burn-layer),
+.theme-burning::view-transition-old(theme-toggle) { display: none; }

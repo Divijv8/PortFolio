@@ -1,8 +1,10 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useLayoutEffect, useState } from "react";
+import { flushSync } from "react-dom";
+import { burnTransition } from "@/lib/burnTransition";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
-const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
+const ThemeContext = createContext<{ theme: Theme; toggleTheme: (origin: { x: number; y: number }) => void }>({
   theme: "light",
   toggleTheme: () => {},
 });
@@ -15,14 +17,18 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     return "light";
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(theme);
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+  // `origin` is the point on screen the burn spreads from
+  const toggleTheme = (origin: { x: number; y: number }) => {
+    const next: Theme = theme === "light" ? "dark" : "light";
+    burnTransition(origin, next === "dark", () => flushSync(() => setTheme(next)));
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

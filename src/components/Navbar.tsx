@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 
 const navLinks = [
@@ -14,7 +14,6 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
   const [hidden, setHidden] = useState(false);
-  const { theme, toggleTheme } = useTheme();
   const { scrollY, scrollYProgress } = useScroll();
 
   // Hide on scroll down, show on scroll up
@@ -100,51 +99,19 @@ const Navbar = () => {
               ))}
             </div>
 
-            {/* Desktop CTA + dark mode */}
-            <div className="hidden md:flex items-center gap-3">
-              <button
-                onClick={toggleTheme}
-                className="p-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-all duration-300"
-                aria-label="Toggle dark mode"
-              >
-                <motion.div
-                  key={theme}
-                  initial={{ scale: 0.5, rotate: -90, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                >
-                  {theme === "dark" ? (
-                    <Sun className="w-4 h-4" />
-                  ) : (
-                    <Moon className="w-4 h-4" />
-                  )}
-                </motion.div>
-              </button>
+            {/* Theme toggle + desktop CTA / mobile burger */}
+            <div className="flex items-center gap-2 md:gap-3">
+              <ThemeToggle />
               <a
                 href="#contact"
-                className="px-5 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 hover:scale-[1.02]"
+                className="hidden md:block px-5 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase text-white transition-all duration-300 hover:shadow-lg hover:shadow-accent/20 hover:scale-[1.02]"
                 style={{ background: "var(--gradient-accent)" }}
               >
                 Connect
               </a>
-            </div>
-
-            {/* Mobile: theme + burger */}
-            <div className="flex md:hidden items-center gap-2">
-              <button
-                onClick={toggleTheme}
-                className="p-2 rounded-xl text-muted-foreground hover:text-foreground transition-colors"
-                aria-label="Toggle dark mode"
-              >
-                {theme === "dark" ? (
-                  <Sun className="w-4 h-4" />
-                ) : (
-                  <Moon className="w-4 h-4" />
-                )}
-              </button>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="p-2 text-foreground"
+                className="p-2 text-foreground md:hidden"
                 aria-label="Toggle menu"
               >
                 <motion.div
