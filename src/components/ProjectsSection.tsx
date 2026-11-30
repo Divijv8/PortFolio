@@ -10,6 +10,7 @@ type Category = "AI & ML" | "Web & Tools" | "Systems & Games";
 interface Project {
   title: string;
   url: string;
+  liveUrl?: string;
   description: string;
   tags: string[];
   category: Category;
@@ -78,6 +79,7 @@ const others: Project[] = [
   {
     title: "VeriFy",
     url: "https://github.com/Divijv8/Fake-News-Detection",
+    liveUrl: "https://verify-fake-news.streamlit.app/",
     category: "AI & ML",
     description:
       "Fake news detection at 97% accuracy with Word2Vec + LSTM trained on 280K+ articles. Gemini explains each prediction in plain language, and human-in-the-loop feedback is logged for retraining.",
@@ -218,21 +220,28 @@ const FeaturedCard = ({ project, index, large }: { project: Project; index: numb
 };
 
 const CompactCard = ({ project }: { project: Project }) => (
-  <motion.a
+  <motion.div
     layout
     initial={{ opacity: 0, scale: 0.96 }}
     animate={{ opacity: 1, scale: 1 }}
     exit={{ opacity: 0, scale: 0.96 }}
     transition={{ duration: 0.25 }}
-    href={project.url}
-    target="_blank"
-    rel="noopener noreferrer"
     onMouseMove={trackSpotlight}
-    className="spotlight-card group relative flex h-full flex-col rounded-xl p-5 md:p-6 overflow-hidden"
+    className="spotlight-card group relative flex h-full flex-col rounded-xl overflow-hidden"
   >
-    <div className="relative z-[1] flex h-full flex-col">
+    <div className="relative z-[1] flex h-full flex-col p-5 md:p-6">
       <div className="flex items-start justify-between gap-3 mb-3">
-        <h3 className="text-base md:text-lg font-bold text-foreground tracking-tight">{project.title}</h3>
+        <h3 className="text-base md:text-lg font-bold text-foreground tracking-tight">
+          {/* Stretched link: the ::after overlay makes the whole card clickable */}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+          >
+            {project.title}
+          </a>
+        </h3>
         <ArrowUpRight className="w-4 h-4 mt-1 shrink-0 text-muted-foreground transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
       <p className="text-sm leading-relaxed text-muted-foreground mb-5 flex-grow">{project.description}</p>
@@ -243,8 +252,23 @@ const CompactCard = ({ project }: { project: Project }) => (
           </span>
         ))}
       </div>
+      {project.liveUrl && (
+        <div className="mt-4 pt-4 border-t border-border/60">
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.title} live demo`}
+            className="relative z-[1] inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-accent transition-colors"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            Live demo
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      )}
     </div>
-  </motion.a>
+  </motion.div>
 );
 
 const ProjectsSection = () => {
