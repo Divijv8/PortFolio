@@ -97,10 +97,11 @@ const others: Project[] = [
   {
     title: "DocScanner",
     url: "https://github.com/Divijv8/DocScanner",
+    liveUrl: "https://doc-scanner-orcin.vercel.app/",
     category: "AI & ML",
     description:
-      "OpenCV document scanner with automatic contour detection, a GUI for image selection, and a manual corner editor for when auto-detection misses.",
-    tags: ["Python", "OpenCV", "Computer Vision"],
+      "Turns a photo of a document into a clean scan. Edges are detected automatically, and you can drag the corners with a magnifier to fine-tune before the perspective warp. Export as PDF or image in Enhanced, Gray or B&W modes. The web version runs entirely in the browser, so images are never uploaded; an OpenCV desktop version is also included.",
+    tags: ["React", "Vite", "Python", "OpenCV", "Computer Vision"],
   },
   {
     title: "Route Visualiser",
