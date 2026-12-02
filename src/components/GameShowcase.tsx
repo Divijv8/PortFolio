@@ -9,6 +9,8 @@ interface Game {
   url: string;
   liveUrl: string;
   video: string;
+  /** H.264 MP4 for phones/tablets: hardware-decoded everywhere, unlike VP8 WebM. */
+  videoMobile: string;
   poster: string;
   stat: { value: string; label: string };
   highlights: string[];
@@ -22,6 +24,7 @@ const games: Game[] = [
     url: "https://github.com/Divijv8/KartHero",
     liveUrl: "https://karthero.divij-game.workers.dev/",
     video: "/previews/karthero.webm",
+    videoMobile: "/previews/karthero.mp4",
     poster: "/previews/karthero.jpg",
     stat: { value: "5", label: "tracks · 4 karts · online rooms" },
     highlights: [
@@ -37,6 +40,7 @@ const games: Game[] = [
     url: "https://github.com/Divijv8/Go-Fish",
     liveUrl: "https://go-fish.divij-game.workers.dev/",
     video: "/previews/go-fish.webm",
+    videoMobile: "/previews/go-fish.mp4",
     poster: "/previews/go-fish.jpg",
     stat: { value: "$0", label: "to host · Cloudflare free tier" },
     highlights: [
@@ -48,6 +52,11 @@ const games: Game[] = [
   },
 ];
 
+/** Phones and tablets: touch input or a narrow screen. Read once, on first render. */
+const MOBILE_QUERY = "(pointer: coarse), (max-width: 767px)";
+const useIsMobile = () =>
+  useState(() => typeof window !== "undefined" && window.matchMedia(MOBILE_QUERY).matches)[0];
+
 /** Video that loads when near the viewport and plays only while mostly on screen. */
 const PreviewVideo = ({ game }: { game: Game }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -55,6 +64,7 @@ const PreviewVideo = ({ game }: { game: Game }) => {
   const near = useInView(videoRef, { once: true, margin: "400px 0px" });
   const visible = useInView(videoRef, { amount: 0.55 });
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
   const [userPaused, setUserPaused] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -62,10 +72,15 @@ const PreviewVideo = ({ game }: { game: Game }) => {
     const v = videoRef.current;
     if (!v || !near) return;
     if (visible && !userPaused && !reduce) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
+      // play() can reject on phones when it is called before enough data has arrived.
+      // Try again once the video can play, instead of staying stuck on the poster.
+      const retry = () => {
+        v.play().catch(() => {});
+      };
+      v.play().catch(() => v.addEventListener("canplay", retry, { once: true }));
+      return () => v.removeEventListener("canplay", retry);
     }
+    v.pause();
   }, [near, visible, userPaused, reduce]);
 
   // Progress bar driven straight from the video clock, without re-rendering.
@@ -99,12 +114,13 @@ const PreviewVideo = ({ game }: { game: Game }) => {
     <div className="group/video relative aspect-video w-full overflow-hidden bg-black">
       <video
         ref={videoRef}
-        src={near ? game.video : undefined}
+        src={near ? (mobile ? game.videoMobile : game.video) : undefined}
         poster={game.poster}
         muted
         loop
         playsInline
-        preload="none"
+        disablePictureInPicture
+        preload={near ? "auto" : "none"}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="h-full w-full object-cover"
@@ -126,7 +142,7 @@ const PreviewVideo = ({ game }: { game: Game }) => {
           playing ? "opacity-0 group-hover/video:opacity-100 focus-visible:opacity-100" : "opacity-100"
         }`}
       >
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md ring-1 ring-white/30 transition-transform duration-300 group-hover/video:scale-110">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/35 text-white ring-1 md:bg-white/15 md:backdrop-blur-md ring-white/30 transition-transform duration-300 group-hover/video:scale-110">
           {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-0.5" />}
         </span>
       </button>
@@ -145,6 +161,7 @@ const PreviewVideo = ({ game }: { game: Game }) => {
 const ShowcaseItem = ({ game, index }: { game: Game; index: number }) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const mobile = useIsMobile();
   const flip = index % 2 === 1;
 
   // As the item travels through the viewport, the screen tilts up, grows and settles flat.
@@ -170,14 +187,24 @@ const ShowcaseItem = ({ game, index }: { game: Game; index: number }) => {
         {String(index + 1).padStart(2, "0")}
       </motion.span>
 
-      <div className={`relative lg:col-span-7 ${flip ? "lg:order-2" : ""}`} style={{ perspective: 1400 }}>
+      {/* Phones skip the 3D tilt: re-compositing a playing video in 3D on every scroll frame makes it stutter. */}
+      <div
+        className={`relative lg:col-span-7 ${flip ? "lg:order-2" : ""}`}
+        style={mobile ? undefined : { perspective: 1400 }}
+      >
         <motion.div
-          style={reduce ? undefined : { rotateX, scale, y, opacity, transformOrigin: "50% 100%" }}
+          style={
+            reduce
+              ? undefined
+              : mobile
+                ? { scale, y, opacity, transformOrigin: "50% 100%" }
+                : { rotateX, scale, y, opacity, transformOrigin: "50% 100%" }
+          }
           className="relative"
         >
           <motion.div
             aria-hidden="true"
-            style={{ opacity: reduce ? 1 : glow, background: "var(--gradient-accent)" }}
+            style={{ opacity: reduce ? 1 : mobile ? 0.5 : glow, background: "var(--gradient-accent)" }}
             className="absolute -inset-6 -z-10 rounded-[2rem] [filter:blur(48px)_saturate(1.2)]"
           />
           <div className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-2xl shadow-black/20">
