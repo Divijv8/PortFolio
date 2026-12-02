@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Github, Globe } from "lucide-react";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import SectionHeading from "@/components/SectionHeading";
+import GameShowcase from "@/components/GameShowcase";
 import { trackSpotlight } from "@/lib/utils";
 
 type Category = "AI & ML" | "Web & Tools" | "Systems & Games";
@@ -291,6 +292,9 @@ const ProjectsSection = () => {
           <FeaturedCard project={featured[1]} index={1} />
           <FeaturedCard project={featured[2]} index={2} />
         </div>
+
+        {/* Scroll-triggered gameplay previews */}
+        <GameShowcase />
 
         {/* More projects */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8">

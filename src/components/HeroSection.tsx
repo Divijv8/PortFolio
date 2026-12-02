@@ -3,7 +3,7 @@ import AnimatedText from "@/components/animations/AnimatedText";
 import ScrollReveal from "@/components/animations/ScrollReveal";
 import { ArrowDown } from "lucide-react";
 
-const BADGE_TEXT = "SWE • ML ENGINEER • JIIT NOIDA • ";
+const BADGE_TEXT = "SWE • ML RESEARCH • JIIT NOIDA • ";
 
 const HeroSection = () => {
   return (
@@ -17,13 +17,13 @@ const HeroSection = () => {
           <div className="min-w-0">
             <div className="mb-10 md:mb-12">
               <AnimatedText
-                text="Software Developer"
+                text="Software Engineer"
                 as="h1"
                 immediate
                 className="text-[clamp(2.5rem,8vw,7rem)] lg:text-[clamp(3.5rem,5.6vw,5.75rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-foreground"
               />
               <AnimatedText
-                text="& ML Engineer"
+                text="& ML Researcher"
                 as="h1"
                 immediate
                 delay={0.15}
@@ -35,28 +35,28 @@ const HeroSection = () => {
               <div className="text-sm md:text-base leading-relaxed text-muted-foreground tracking-wide space-y-4">
                 <ScrollReveal delay={0.5}>
                   <p>
-                    Hi, I'm Divij Verma — a final-year CSE student at Jaypee
-                    Institute of Information Technology, Noida. I build things
-                    people actually use, and I've interned at DRDO building
-                    production systems.
+                    Hi, I'm Divij Verma, a final-year CSE student at Jaypee
+                    Institute of Information Technology, Noida. I've interned at
+                    DRDO building production systems, and I'm a LeetCode Knight
+                    (top 5% globally, rating 1868).
                   </p>
                 </ScrollReveal>
                 <ScrollReveal delay={0.65}>
                   <p>
-                    I build production-grade ML systems, decentralized
-                    applications, and AI-integrated tools end-to-end — from
-                    architecture to deployment. My work includes an original
-                    deep learning architecture for medical image segmentation
-                    (0.90 Dice on the ISIC 2018 test set, accepted at IC3 2026)
-                    and a blockchain storage platform with 65 real organic
-                    users.
+                    I build end to end, from research to deployment. I designed
+                    an original deep learning architecture for skin-lesion
+                    segmentation (0.90 Dice on ISIC 2018, accepted at IC3 2026),
+                    built TimeWeave, a constraint-solver timetabling system that
+                    schedules 2,358 sessions with zero clashes, and shipped an AI
+                    analyser for Oracle ERP reports running Mistral&#8209;7B.
                   </p>
                 </ScrollReveal>
                 <ScrollReveal delay={0.8}>
                   <p>
-                    I'm a LeetCode Knight (top 5% globally, rating 1868) — which
-                    reflects the same obsession with correctness and efficiency
-                    I bring to every project I ship.
+                    Lately I've been building real-time multiplayer games on
+                    Cloudflare's edge: KartHero, a 3D kart racer, and Go Fish, a
+                    card game for friends. Both run in any browser and cost
+                    nothing to host.
                   </p>
                 </ScrollReveal>
               </div>
