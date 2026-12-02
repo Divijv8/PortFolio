@@ -42,13 +42,13 @@ const featured: Project[] = [
   },
   {
     title: "Oracle ERP Asset Report Analyser",
-    url: "https://divijv8-oracle-asset-report.hf.space/",
+    url: "https://asset-report.divijv355.workers.dev/",
     category: "AI & ML",
     badge: "Live Demo",
-    metric: { value: "7B", label: "Mistral on ZeroGPU" },
+    metric: { value: "0", label: "PDF bytes leave the browser" },
     description:
-      "AI document analysis for Oracle ERP Asset Additions reports. Regex state-machine parsing extracts and validates PDFs by reconciling report totals against computed row sums, with formatted Excel export. A local Mistral-7B served by vLLM on Hugging Face ZeroGPU writes executive summaries and answers multi-turn questions.",
-    tags: ["Python", "Gradio", "vLLM", "Mistral-7B", "HF Spaces"],
+      "Privacy-first analyser for Oracle ERP Asset Additions reports. PDFs are parsed entirely in the browser by a TypeScript state-machine parser, validated to the cent against every subtotal and the report total, and exported as a multi-sheet Excel workbook. Mistral-7B then narrates the results with streaming chat, running on Cloudflare Workers AI, on the visitor's own GPU via WebLLM, or on their own Ollama. The model only quotes totals computed in code; it never does the math.",
+    tags: ["TypeScript", "Cloudflare Workers AI", "WebLLM", "Mistral-7B", "pdf.js"],
   },
 ];
 
